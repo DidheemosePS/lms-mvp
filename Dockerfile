@@ -7,7 +7,7 @@ RUN npm i -g pnpm
 WORKDIR /app
 
 #Copy package.json and pnpm-lock.yaml to install dependencies first
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml ./ pnpm-workspace.yaml ./
 
 #Install dependencies
 RUN pnpm install
@@ -29,9 +29,6 @@ RUN pnpm prisma generate
 RUN pnpm run build
 
 FROM node:20-alpine AS runner
-
-# Install pnpm in the runner stage
-RUN npm i -g pnpm
 
 # Set the working directory
 WORKDIR /app
